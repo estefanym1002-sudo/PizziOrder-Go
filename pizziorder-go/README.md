@@ -1,104 +1,166 @@
-# PizziOrder Pro
+# 🍕 PizziOrder Pro
 
-Sistema desarrollado **100 % en Go** para la gestión de clientes, productos y pedidos de una pizzería.
+## Sistema de Gestión de Pedidos para Pizzería desarrollado en Go
 
-## Objetivo
+**PizziOrder Pro** es una aplicación desarrollada completamente en **Go (Golang)** para gestionar las principales operaciones de una pizzería de forma organizada, modular y eficiente.
 
-Aplicar los contenidos estudiados en las Unidades 1, 2 y 3 de programación en Go, con énfasis en:
+El proyecto permite administrar clientes y productos, crear y gestionar pedidos, controlar el estado de las órdenes y consultar información relevante sobre las operaciones realizadas.
 
-- structs y métodos;
-- funciones, condicionales, ciclos y slices;
-- encapsulación;
-- métodos setter;
-- manejo de errores;
-- creación e implementación de interfaces;
-- polimorfismo mediante interfaces;
-- organización modular mediante paquetes.
+Además de las funcionalidades principales, el sistema incorpora herramientas complementarias como **Pizzi Insights** y **Pizzi Suggest**, desarrolladas como valor adicional para acercar la aplicación al funcionamiento de un sistema real de gestión.
 
-## Estructura del proyecto
+---
+
+## 🎯 Objetivo del proyecto
+
+Desarrollar un sistema de gestión aplicando los fundamentos del lenguaje Go y los conceptos estudiados durante la asignatura, especialmente:
+
+- Estructuras (`struct`)
+- Funciones y métodos
+- Organización mediante paquetes
+- Encapsulación
+- Métodos setter
+- Manejo de errores
+- Creación e implementación de interfaces
+- Polimorfismo mediante interfaces
+
+El proyecto busca demostrar la aplicación práctica de estos conceptos dentro de un sistema funcional y organizado.
+
+---
+
+## ⚙️ Funcionalidades principales
+
+### 👤 Gestión de clientes
+
+Permite administrar la información de los clientes de la pizzería.
+
+Entre sus funcionalidades se encuentran:
+
+- Registro de clientes.
+- Consulta de clientes.
+- Administración de información.
+- Identificación de clientes frecuentes.
+
+### 🍕 Gestión de productos
+
+Permite administrar el catálogo de productos disponibles.
+
+El sistema permite:
+
+- Registrar productos.
+- Consultar el catálogo.
+- Actualizar información.
+- Gestionar precios.
+- Validar los datos antes de realizar modificaciones.
+
+### 🧾 Gestión de pedidos
+
+Permite registrar y administrar las órdenes realizadas por los clientes.
+
+Incluye:
+
+- Selección del cliente.
+- Selección de productos.
+- Registro de cantidades.
+- Cálculo del total.
+- Consulta de pedidos.
+- Seguimiento del estado de la orden.
+
+Los pedidos pueden avanzar por diferentes estados de atención, permitiendo representar el flujo operativo de una pizzería.
+
+---
+
+## 💡 Aplicación de conceptos de Go
+
+### 🔒 Encapsulación
+
+Las estructuras del sistema utilizan atributos privados para proteger la información y controlar su acceso desde otros paquetes.
+
+Esto permite evitar modificaciones directas y mantener una mejor organización de los datos.
+
+### 🔧 Métodos setter
+
+Se implementan métodos setter para modificar determinados atributos privados de manera controlada.
+
+Por ejemplo, la actualización del precio de un producto se realiza mediante un método específico en lugar de modificar directamente el atributo.
+
+### ⚠️ Manejo de errores
+
+El sistema incorpora validaciones y manejo de errores para evitar el procesamiento de información incorrecta.
+
+Entre las situaciones controladas se encuentran:
+
+- Campos obligatorios vacíos.
+- Precios inválidos.
+- Cantidades incorrectas.
+- Identificadores inexistentes.
+- Opciones no válidas ingresadas por el usuario.
+
+### 🔌 Interfaces
+
+Se utilizan interfaces para definir comportamientos comunes que pueden ser implementados por diferentes componentes del sistema.
+
+Esto permite reducir el acoplamiento y mantener una estructura más flexible.
+
+### 🔄 Polimorfismo
+
+Mediante las interfaces, el sistema puede trabajar con diferentes tipos que implementen un mismo comportamiento.
+
+Esto facilita la reutilización del código y permite futuras ampliaciones del proyecto.
+
+---
+
+## ✨ Plus creativo
+
+PizziOrder Pro incorpora funcionalidades adicionales que complementan la gestión tradicional de pedidos.
+
+### 📊 Pizzi Insights
+
+Módulo orientado a proporcionar información estadística sobre las operaciones registradas en el sistema.
+
+Permite obtener una visión general del comportamiento de los pedidos y productos.
+
+### 🍕 Pizzi Suggest
+
+Funcionalidad de recomendación que permite sugerir productos disponibles dentro del catálogo de la pizzería.
+
+### 🚚 Seguimiento de pedidos
+
+Los pedidos pueden gestionarse mediante diferentes estados, permitiendo representar su evolución durante el proceso de atención.
+
+---
+
+## 📂 Estructura del proyecto
 
 ```text
 pizziorder-go/
+│
 ├── go.mod
 ├── main.go
+│
 ├── models/
 │   ├── cliente.go
 │   ├── producto.go
 │   ├── pedido.go
 │   └── detalle_pedido.go
+│
 ├── clientes/
 │   ├── cliente_service.go
 │   └── cliente_utils.go
+│
 ├── productos/
 │   ├── producto_service.go
 │   └── producto_utils.go
+│
 ├── pedidos/
 │   ├── pedido_service.go
 │   └── pedido_utils.go
+│
 ├── reportes/
 │   └── reporte_service.go
-└── utilidades/
-    ├── input.go
-    ├── validaciones.go
-    └── mensajes.go
-```
-
-## Descripción de carpetas
-
-- **main.go:** punto de entrada y menú principal.
-- **models/:** estructuras principales y aplicación de encapsulación, setters e interfaces.
-- **clientes/:** registro, búsqueda, actualización y listado de clientes.
-- **productos/:** CRUD de productos y catálogo inicial.
-- **pedidos/:** creación, confirmación, consulta, cambio de estado y ticket.
-- **reportes/:** estadísticas del negocio y consultas equivalentes a reportes.
-- **utilidades/:** entrada de datos, validaciones y mensajes reutilizables.
-
-## Diseño y conceptos implementados
-
-### Encapsulación
-Los atributos de `Cliente`, `Producto`, `Pedido` y `DetallePedido` comienzan en minúscula, por lo que no son accesibles directamente desde otros paquetes.
-
-### Métodos setter
-Se incluyen métodos como:
-
-- `SetNombre()`
-- `SetTelefono()`
-- `SetCategoria()`
-- `SetPrecio()`
-- `SetEstado()`
-
-Estos métodos validan la información antes de modificar los atributos.
-
-### Manejo de errores
-Las operaciones inválidas devuelven valores del tipo `error`. Ejemplos: precio negativo, cantidad cero, cliente inexistente, producto inexistente y estado no permitido.
-
-### Interfaces
-Se definen las interfaces `Calculable`, `Describible` y `Preparacion`.
-
-### Polimorfismo
-Las funciones `mostrarDescripcion`, `mostrarTotal` y `mostrarTiempo` reciben interfaces, permitiendo trabajar con diferentes estructuras sin depender directamente de un tipo concreto.
-
-## Plus creativo
-
-- **Pizzi Insights:** total de ventas, ticket promedio y producto estrella.
-- **Pizzi Suggest:** recomendación automática de una pizza.
-- **Cliente frecuente:** 5 % de descuento desde el cuarto pedido.
-- **Ticket digital:** resumen visual del pedido.
-- **Estados:** Recibido, En preparación, Listo y Entregado.
-- **Tiempo estimado:** cálculo automático según las unidades solicitadas.
-
-## Cómo ejecutar
-
-1. Instalar Go.
-2. Abrir una terminal en la carpeta `pizziorder-go`.
-3. Ejecutar:
-
-```bash
-go run .
-```
-
-No se requieren librerías externas ni una base de datos.
-
-## Descripción técnica
-
-PizziOrder Pro está desarrollado exclusivamente en Go y organizado mediante paquetes para mantener un código modular, claro y fácil de mantener. El sistema integra principios de encapsulación, validación, manejo de errores e interfaces dentro de sus funcionalidades reales.
+│
+├── utilidades/
+│   ├── input.go
+│   ├── validaciones.go
+│   └── mensajes.go
+│
+└── README.md
