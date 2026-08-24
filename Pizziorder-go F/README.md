@@ -243,7 +243,7 @@ flowchart LR
 -   Pizzi Insights con análisis predictivo de ventas e inventario.
 -   Persistencia en base de datos y autenticación de usuarios.
 
-## 📝 Conclusión reflexiva
+## 📝 Conclusión
 
 PizziOrder Pro permitió integrar en un solo proyecto los conocimientos
 desarrollados durante las ocho semanas de la asignatura. El trabajo
