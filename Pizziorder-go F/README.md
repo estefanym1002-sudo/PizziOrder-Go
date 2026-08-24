@@ -259,6 +259,4 @@ solución final demuestra cómo Go puede utilizarse para construir
 aplicaciones modulares que posteriormente pueden evolucionar hacia
 plataformas web, móviles y sistemas distribuidos.
 
-------------------------------------------------------------------------
 
-**PizziOrder Pro --- Proyecto Final \| Go 1.22+ \| 2026**
